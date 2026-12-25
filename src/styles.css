@@ -1,0 +1,29 @@
+* { box-sizing: border-box; margin: 0; }
+html, body, #root { height: 100%; }
+body { font-family: "Segoe UI", system-ui, sans-serif; color: #333; background: radial-gradient(circle, #fbfbfc, #e9eaed); overflow: hidden; }
+.status { height: 100%; display: grid; place-content: center; padding: 24px; text-align: center; }
+.viewer { height: 100%; height: 100dvh; display: flex; flex-direction: column; }
+header { display: flex; gap: 16px; align-items: center; padding: 12px 24px; font-size: 14px; }
+header span { background: #0000000a; padding: 4px 12px; border-radius: 4px; }
+main { flex: 1; min-height: 0; display: flex; }
+.area { flex: 1; min-width: 0; position: relative; margin: 8px 0; }
+.scroll { position: absolute; inset: 0; display: flex; }
+.book { margin: auto; flex: none; transition: margin .3s; box-shadow: 0 6px 20px #0002; }
+.side { width: 80px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding-bottom: 8px; }
+.side .arrow { margin: auto; }
+button, footer a { border: 0; background: none; color: #777; cursor: pointer; padding: 8px; line-height: 0; border-radius: 4px; }
+button:hover:not(:disabled), footer a:hover { color: #111; background: #0000000d; }
+button:disabled { opacity: .25; cursor: default; }
+svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.arrow svg { width: 48px; height: 48px; stroke-width: 1.4; }
+footer { display: flex; justify-content: center; gap: 12px; padding: 6px 8px 10px; }
+.leaf { background: #fff; overflow: hidden; }
+.pdf { display: flex; align-items: center; justify-content: center; }
+.gutter { position: absolute; top: 0; bottom: 0; width: 9%; pointer-events: none; }
+.gutter.left { right: 0; background: linear-gradient(to left, #00000024, #0000000a 40%, transparent); }
+.gutter.right { left: 0; background: linear-gradient(to right, #00000024, #0000000a 40%, transparent); }
+.single .gutter { display: none; }
+.thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 8px 16px; flex: none; }
+.thumb { flex: none; padding: 0; border: 2px solid transparent; background: #fff; }
+.thumb.on { border-color: #333; }
+@media (max-width: 640px) { .side { width: 36px; } .arrow svg { width: 28px; height: 28px; } header { padding: 10px 12px; } }
