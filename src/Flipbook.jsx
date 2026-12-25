@@ -108,7 +108,7 @@ export default function Flipbook({ doc, ratio, pages }) {
       <Button name="grid" label="All pages" onClick={() => setThumbs(t => !t)} />
       <Button name="out" label="Zoom out" onClick={() => setZoom(z => Math.max(1, z - 0.5))} disabled={zoom === 1} />
       <Button name="in" label="Zoom in" onClick={() => setZoom(z => Math.min(2.5, z + 0.5))} disabled={zoom === 2.5} />
-      <a href={PDF_URL} download="portfolio.pdf" aria-label="Download PDF" title="Download PDF"><Icon name="download" /></a>
+      <a href={PDF_URL} download="Guru Sri Raghavendran portfolio.pdf" aria-label="Download PDF" title="Download PDF"><Icon name="download" /></a>
       <Button name="full" label="Fullscreen" onClick={() => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.()} />
     </footer>
   </div>;
