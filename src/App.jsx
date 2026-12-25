@@ -9,6 +9,7 @@ export default function App() {
   const [state, set] = useState({});
   useEffect(() => {
     let alive = true;
+    console.log(PDF_URL);
     const task = pdfjs.getDocument(PDF_URL);
     task.promise.then(async doc => {
       const ratios = [];
