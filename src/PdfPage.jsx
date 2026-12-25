@@ -16,7 +16,9 @@ export default function PdfPage({ doc, number, half, width, height, active }) {
       const cssW = pageW * scale, cssH = base.height * scale;
             const dpr = Math.min((window.devicePixelRatio || 1) * 2, 4, 4096 / Math.max(cssW, cssH));
       canvas.width = Math.floor(cssW * dpr); canvas.height = Math.floor(cssH * dpr);
-      canvas.style.cssText = `width:${cssW}px;height:${cssH}px;flex:none`;
+            // Close gaps of a few pixels so no white edge shows at the spine
+      const snap = (size, full) => Math.abs(full - size) < 3 ? full + 0.5 : size;
+      canvas.style.cssText = `width:${snap(cssW, width)}px;height:${snap(cssH, height)}px;flex:none`;
       task = page.render({ canvasContext: canvas.getContext('2d'), viewport: page.getViewport({ scale: scale * dpr }),
         transform: half ? [1, 0, 0, 1, -canvas.width, 0] : null });
       await task.promise;
